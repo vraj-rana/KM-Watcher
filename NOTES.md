@@ -1,12 +1,13 @@
 # What I checked, and what the agent got wrong
 
-Write this yourself, in your own words. It is the part of the repo that proves the work is yours.
-
 ## What the agent got wrong
-(Every agent gets something wrong on a job this size. What did you catch? How did you notice?)
+
+The agent initially used integer division for wear percentage, which made cars close to their service limit show 0% wear. It also treated missing service readings as zero. I identified these issues by checking the calculations against the expected results.
 
 ## What I checked before I accepted its work
-(How do you KNOW the wear bug is fixed and the 80% rule is untouched? What did you run?)
+
+I checked that a car with 14,900 km since its last service correctly shows around 99.3% wear and gets flagged. I also checked that missing service readings do not automatically flag a car. I verified that the 80% threshold remained unchanged and ran the tests to check the results.
 
 ## What the data actually said
-(Which factors predict a breakdown, and which obvious-looking one turned out not to?)
+
+The analysis showed that distance since the last service, average daily kilometres, and load factor were the strongest breakdown indicators. Surprisingly, total odometer reading and vehicle age had almost no impact. This suggests that vehicle usage matters more than age or total mileage in this dataset.
